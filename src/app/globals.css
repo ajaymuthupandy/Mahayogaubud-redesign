@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* Desktop windows tall enough for a section to be exactly one screen */
+@custom-variant fit (@media (min-width: 1024px) and (min-height: 640px));
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+
+:root {
+  --cream: #f8f7f3;
+  --sand: #efe7da;
+  --clay: #e4d6c2;
+  --ink: #1e1810;
+  --muted: #5a5853;
+  --brown: #895129;
+  --brown-deep: #6b3d1d;
+  --blush: #ffe6e6;
+  --gold: #c8a06c;
+  --espresso: #1e1810;
+
+  --header: 72px;
+  --gutter: clamp(16px, 2.6vw, 40px);
+  --section: clamp(48px, 6vw, 96px);
+  --radius: 28px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brown: var(--brown);
+  --color-brown-deep: var(--brown-deep);
+  --color-blush: var(--blush);
+  --color-gold: var(--gold);
+  --color-espresso: var(--espresso);
+  --font-sans: var(--font-poiret), "Josefin Sans", system-ui, sans-serif;
+  --text-display: clamp(3.25rem, 9vw, 9rem);
+  --text-title: clamp(2.25rem, 5vw, 4.75rem);
+  --text-lead: clamp(1.375rem, 2.1vw, 2rem);
+  --text-body: 1.125rem;
+  --text-small: 0.9375rem;
+  --radius-organic: var(--radius);
+  --ease-soft: var(--ease);
+}
+
+html {
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--brown);
+  color: var(--blush);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+/* A navigation target: fills the screen, its own top padding sits under the header */
+.screen {
+  position: relative;
+  min-height: 100svh;
+  padding-top: calc(var(--header) + 12px);
+  padding-bottom: clamp(16px, 2.4vw, 32px);
+  scroll-margin-top: 0;
+}
+@media (min-width: 1024px) and (min-height: 640px) {
+  .screen {
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Balinese gateway arch used as the recurring image mask */
+.arch {
+  border-radius: 999px 999px var(--radius) var(--radius);
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.drift {
+  animation: drift 70s linear infinite;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

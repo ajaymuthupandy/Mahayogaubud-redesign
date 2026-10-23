@@ -1,0 +1,6 @@
+# Never uploaded to Vercel: local tooling, audit material and caches
+audit
+.taste-skill
+.next
+node_modules
+*.log
